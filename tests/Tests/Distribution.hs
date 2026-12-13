@@ -412,6 +412,12 @@ unitTests = testGroup "Unit tests"
   , testFdistrCDF  1  3   3     0.81830988618379067153 -- CDF
   , testFdistrCDF  2  2   1.2   0.545455
   , testFdistrCDF  10 12  8     0.99935509863451408041
+  , testAssertion "maybeVariance (fDistribution 10 10) == Just 0.9375" $
+      maybeVariance (fDistribution 10 10) == Just 0.9375
+  , testAssertion "maybeStdDev (fDistribution 10 10) == Just (sqrt 0.9375)" $
+      maybeStdDev (fDistribution 10 10) == Just (sqrt 0.9375)
+  , testAssertion "maybeVariance (fDistribution 10 4) == Nothing" $
+      maybeVariance (fDistribution 10 4) == Nothing
   ]
   where
     -- Student-T
