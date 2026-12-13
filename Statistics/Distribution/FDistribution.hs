@@ -158,7 +158,7 @@ instance D.MaybeMean FDistribution where
                       | otherwise = Nothing
 
 instance D.MaybeVariance FDistribution where
-  maybeStdDev (F n m _)
+  maybeVariance (F n m _)
     | m > 4     = Just $ 2 * square m * (m + n - 2) / (n * square (m - 2) * (m - 4))
     | otherwise = Nothing
 
