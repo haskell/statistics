@@ -164,7 +164,7 @@ instance D.ContGen GammaDistribution where
 density :: GammaDistribution -> Double -> Double
 density (GD a l) x
   | a < 0 || l <= 0   = m_NaN
-  | x <= 0            = 0
+  | x < 0             = 0
   | a == 0            = if x == 0 then m_pos_inf else 0
   | x == 0            = if a < 1 then m_pos_inf else if a > 1 then 0 else 1/l
   | a < 1             = Poisson.probability (x/l) a * a / x
