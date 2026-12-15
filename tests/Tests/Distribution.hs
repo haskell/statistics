@@ -391,6 +391,14 @@ unitTests :: TestTree
 unitTests = testGroup "Unit tests"
   [ testAssertion "density (gammaDistr 150 1/150) 1 == 4.883311" $
       4.883311418525483 =~ density (gammaDistr 150 (1/150)) 1
+  , testAssertion "density (gammaDistr 1 2) 0 == 0.5" $
+      density (gammaDistr 1 2) 0 == 0.5
+  , testAssertion "density (gammaDistr 0.5 1) 0 == Infinity" $
+      isInfinite (density (gammaDistr 0.5 1) 0)
+  , testAssertion "density (gammaDistr 2 1) 0 == 0" $
+      density (gammaDistr 2 1) 0 == 0
+  , testAssertion "density (gammaDistr 1 2) (-1) == 0" $
+      density (gammaDistr 1 2) (-1) == 0
     -- Student-T
   , testStudentPDF 0.3  1.34  0.0648215  -- PDF
   , testStudentPDF 1    0.42  0.27058
